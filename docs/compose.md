@@ -8,7 +8,7 @@
 - a bind mount of the ignored `.inferzero/hf-cache/` directory for models, plus a named volume for InferZero state, keeping model weights and caches out of Git;
 - no privileged mode and no automatic restart policy.
 
-The default model is the small `4b` catalog model for a future runtime smoke test. Override `INFERZERO_MODEL`, `INFERZERO_SERVER_ARGS`, and `INFERZERO_OPTIONS` deliberately for an experiment. Do not start multiple 35B MoE models concurrently.
+The default model is the small `4b` catalog model for a future runtime smoke test. Override `INFERZERO_MODEL`, `INFERZERO_DRAFT`, `INFERZERO_SERVER_ARGS`, and `INFERZERO_OPTIONS` deliberately for an experiment. `INFERZERO_DRAFT=off` disables drafting for plain decoding; `mtp` selects the model's MTP block only; `both` allows automatic drafter selection. `INFERZERO_SERVER_ARGS` can add server options such as `--ctx 8192`, `--fast`, or `--mtp-drafts 2`. Do not start multiple 35B MoE models concurrently.
 
 ## Validation performed
 

@@ -16,6 +16,7 @@ services:
     environment:
       MODEL: ${INFERZERO_MODEL:-4b}
       HF_HUB_CACHE: /root/.cache/huggingface
+      SEL_DRAFT: ${INFERZERO_DRAFT:-}
       GPUS: "1"
       PORT: "8090"
       SERVER_ARGS: ${INFERZERO_SERVER_ARGS:-}
