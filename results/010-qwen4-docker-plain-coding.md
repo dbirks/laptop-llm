@@ -1,0 +1,56 @@
+# Experiment 010: Qwen4 Docker plain decoding, coding prompt
+
+Date: 2026-12-24
+
+## Configuration
+
+- Engine: InferZero `2026.12.24.01-59e6ad80` in Docker image `local-llm/inferzero:2026.12.24.01` (`e7da4d21ae60`)
+- Container: `7e07efda84c6bf2aec46fac2c3bb8a1a5d72c704b27f2e005eeea684533af59a` (`local-llm-exp-010-plain`)
+- Model: `unsloth/Qwen4-35B-A3B-GGUF`, snapshot `3260a77d6f04ad2a5b227b1915b6a1d148140fad`
+- Quantization: `UD-IQ4_XS`, two GGUF shards
+- Model SHA-256: shard 1 `9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832`; shard 2 `419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4`
+- Prompt: `experiments/prompts/coding.txt`; API-rendered prompt count 49 tokens
+- Decoding: plain greedy; `SEL_DRAFT=off`; no MTP or DFlash2
+- Reasoning: disabled with `reasoning_effort: none`
+- Context: 8,192 tokens; chunk 4,096
+- Host/container kernel driver: `i915`; `ARC_BATCH=64`
+- Backend: Intel OpenCL kernels through Level Zero inside Docker with `/dev/dri` passthrough
+
+## Commands
+
+```bash
+INFERZERO_MODEL=qwen4 INFERZERO_DRAFT=off INFERZERO_SERVER_ARGS='--ctx 8192' \
+  docker compose -f compose.yml run -d --name local-llm-exp-010-plain \
+  -p 127.0.0.1:8090:8090 inferzero
+```
+
+API request: `POST http://127.0.0.1:8090/v1/chat/completions` with `max_tokens=256`, `temperature=0`, `top_p=1`, `top_k=0`, `reasoning_effort=none`, `cache_prompt=false`, and `stream=false`.
+
+Raw response: `results/raw/exp-010-response.json` (ignored by Git).
+
+## Metrics
+
+- HTTP status: 200
+- Observed time to first byte/token: 1.619933 seconds (curl `time_starttransfer`)
+- Total request time: 1.620087 seconds
+- Server prompt processing: 956.879 ms for 49 tokens = 51.21 tokens/second
+- Generation: 13 tokens in 661.614 ms = 19.65 tokens/second
+- Server-reported first token: 0.96 seconds
+- Memory at model load: 20.63 GiB allocated by the engine; 16.25 GiB expert cache; 58.82 GiB RAM free afterward
+- Model load time: 99.6 seconds; kernel warm-up: 333.6 seconds
+- MTP acceptance rate: not applicable (plain decoding)
+
+## Quality check
+
+Manual review: the response content is exactly a valid Python function definition:
+
+```python
+def add_numbers(a, b):
+    return a + b
+```
+
+`finish_reason` is `stop`, and the output satisfies the prompt's requirement for only the function definition.
+
+## Notes
+
+The first Qwen4 load created the 16.2 GiB expert file and compiled kernels. Subsequent runs should reuse those artifacts. The container was started for this experiment and must be stopped by its exact container ID before the next run.
