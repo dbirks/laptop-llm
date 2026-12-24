@@ -1,0 +1,32 @@
+# Pi harness state
+.pi/
+
+# Python and environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Model artifacts and caches
+models/
+model-cache/
+.cache/
+*.gguf
+*.safetensors
+*.safetensors.index.json
+*.bin
+*.pt
+*.pth
+*.onnx
+
+# Credentials, recordings, and logs
+credentials/
+recordings/
+logs/
+results/raw/
+results/logs/
+*.log
+*.tmp
+
+# OS files
+.DS_Store
