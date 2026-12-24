@@ -5,7 +5,7 @@
 - pinned InferZero release `2026.12.24.01`;
 - `/dev/dri` device passthrough;
 - API bound only to `127.0.0.1:8090` on the host;
-- named volumes for the Hugging Face cache and InferZero state, keeping model weights and caches out of Git;
+- a bind mount of the ignored `.inferzero/hf-cache/` directory for models, plus a named volume for InferZero state, keeping model weights and caches out of Git;
 - no privileged mode and no automatic restart policy.
 
 The default model is the small `4b` catalog model for a future runtime smoke test. Override `INFERZERO_MODEL`, `INFERZERO_SERVER_ARGS`, and `INFERZERO_OPTIONS` deliberately for an experiment. Do not start multiple 35B MoE models concurrently.

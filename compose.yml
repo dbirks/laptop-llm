@@ -20,9 +20,9 @@ services:
       SERVER_ARGS: ${INFERZERO_SERVER_ARGS:-}
       OPTIONS: ${INFERZERO_OPTIONS:-}
     volumes:
-      - inferzero-hf-cache:/root/.cache/huggingface
+      # The host cache is ignored by Git and contains the experiment models.
+      - ./.inferzero/hf-cache:/root/.cache/huggingface
       - inferzero-state:/root/.inferzero
 
 volumes:
-  inferzero-hf-cache:
   inferzero-state:
