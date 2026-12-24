@@ -13,8 +13,10 @@ The default model is the small `4b` catalog model for a future runtime smoke tes
 ## Validation performed
 
 - A minimal container using the existing Debian image successfully read `/dev/dri/card1` and `/dev/dri/renderD128` after `--device=/dev/dri:/dev/dri` passthrough.
-- This verifies device-node passthrough only. Intel Level Zero/OpenCL initialization and InferZero execution inside the container remain unverified.
-- The image has not been built and no inference container has been started. The Dockerfile installs packages inside the container; obtain approval before running that build.
+- The pinned image `local-llm/inferzero:2026.12.24.01` was built successfully (`e7da4d21ae60`).
+- A 4B container smoke test succeeded: the health endpoint returned `status=ok`, Intel OpenCL kernels compiled through Level Zero, and the chat API returned HTTP 200. Metrics and the quality-check limitation are recorded in `results/008-docker-4b-smoke.md`.
+- The smoke-test container was stopped by its exact container ID after the test. The Dockerfile installs packages inside the image only; no host packages or drivers were changed.
+- Qwen4 container runs remain pending completion of the model download.
 
 ## Safety and troubleshooting
 
