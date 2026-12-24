@@ -1,5 +1,7 @@
-# Pi harness state
+# Pi harness state and local secrets/state
 .pi/
+.env
+.inferzero/
 
 # Python and environments
 .venv/

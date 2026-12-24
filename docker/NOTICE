@@ -1,0 +1,13 @@
+inferzero container support files
+Copyright 2026 rizagp. Licensed under the Apache License, Version 2.0.
+
+Based on the official InferZero Docker support files:
+https://github.com/rizagp/inferzero/blob/main/docker/Dockerfile
+https://github.com/rizagp/inferzero/blob/main/docker/entrypoint.sh
+
+The Dockerfile and entrypoint are adapted for this repository with a pinned default release and attribution. See LICENSE for the Apache License, Version 2.0.
+
+This product includes software from other projects as described in the upstream NOTICE:
+- third_party/nlohmann/json.hpp: JSON for Modern C++, by Niels Lohmann, MIT license.
+- third_party/minja/minja.hpp: minja, a Jinja template engine for C++, MIT license.
+- src/iq_tables.h and src/unicode_tables.h: extracted from ggml, MIT license, Copyright (c) 2023-2026 The ggml authors.

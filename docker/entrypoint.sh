@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Adapted from https://github.com/rizagp/inferzero/blob/main/docker/entrypoint.sh
+# Copyright 2026 rizagp. Apache License 2.0; see NOTICE and LICENSE.
+set -eu
+cd /opt/inferzero
+./zero-launcher.sh --check || true
+opts=()
+OPTIONS=${OPTIONS:-}
+for o in ${OPTIONS//,/ }; do
+  case "$o" in
+    *=off) opts+=(--no-opt "${o%=off}");;
+    *=default) opts+=(--default-opt "${o%=default}");;
+    *) opts+=(--opt "$o");;
+  esac
+done
+# The published host port is restricted to 127.0.0.1 by compose.yml.
+./zero-launcher.sh --model "${MODEL:-4b}" --host 0.0.0.0 --port "${PORT:-8090}" --gpus "${GPUS:-1}" \
+  --no-browser --yes --no-saved-options ${opts[@]+"${opts[@]}"} -- ${SERVER_ARGS:-} &
+pid=$!
+trap 'kill -TERM $pid 2>/dev/null' INT TERM
+rc=0
+wait "$pid" || rc=$?
+if kill -0 "$pid" 2>/dev/null; then rc=0; wait "$pid" || rc=$?; fi
+trap - INT TERM
+if [ "$rc" = 3 ] || [ "$rc" = 4 ]; then
+  echo "inferzero: the GPU hung or was lost (exit $rc): restart the host before using the GPU again; the container waits" >&2
+  trap 'exit 0' INT TERM
+  while :; do sleep 3600 & wait $! || true; done
+fi
+exit "$rc"

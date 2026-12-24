@@ -1,0 +1,28 @@
+services:
+  inferzero:
+    build:
+      context: ./docker
+      args:
+        # Pinned for reproducibility; override deliberately for an experiment.
+        INFERZERO_RELEASE: "2026.12.24.01"
+    image: local-llm/inferzero:2026.12.24.01
+    init: true
+    restart: "no"
+    stop_grace_period: 60s
+    devices:
+      - /dev/dri:/dev/dri
+    ports:
+      - "127.0.0.1:8090:8090"
+    environment:
+      MODEL: ${INFERZERO_MODEL:-4b}
+      GPUS: "1"
+      PORT: "8090"
+      SERVER_ARGS: ${INFERZERO_SERVER_ARGS:-}
+      OPTIONS: ${INFERZERO_OPTIONS:-}
+    volumes:
+      - inferzero-hf-cache:/root/.cache/huggingface
+      - inferzero-state:/root/.inferzero
+
+volumes:
+  inferzero-hf-cache:
+  inferzero-state:
