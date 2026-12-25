@@ -1,0 +1,325 @@
+You are reviewing a local privacy policy. Answer only with the exact reference identifier and a short explanation.
+REFERENCE_ID: LOCAL-PRIVACY-7F3A
+The reference identifier must be reproduced exactly in your answer.
+
+Local inference executes a model on the user hardware rather than transmitting the input to a remote inference provider.
+
+This can reduce exposure to network interception and to storage by an external inference service.
+
+The hardware still needs appropriate operating-system, driver, and physical security controls.
+
+A model running locally does not automatically make every input safe or every output truthful.
+
+Users should still review the model provider terms, data licenses, and applicable privacy requirements.
+
+Benchmarking should use fixed prompts, deterministic sampling settings, and recorded quality checks.
+
+Performance measurements should report context length, memory use, and the engine version alongside speed.
+
+Speculative drafting can change speed but must be checked for acceptance rate and output correctness.
+
+A larger context window is useful only when the prompt actually uses the additional tokens.
+
+Repeated short prompts are not sufficient evidence of long-context performance.
+
+Reproducible experiments preserve the model revision, quantization, and exact command configuration.
+
+Results should distinguish measured observations from expectations and limitations.
+
+No single benchmark establishes a universal best configuration for every workload.
+
+The final recommendation should identify the tested hardware, driver, and software environment.
+
+Any driver or bootloader change requires separate review and should not be made implicitly.
+
+Container device access should be limited to the devices required by the inference engine.
+
+The API should be bound to a local address unless remote access is explicitly required.
+
+Model weights and caches should remain outside source control.
+
+Raw logs should be retained only when they are useful and should be excluded from Git.
+
+Each experiment should have a result record and a corresponding commit.
+
+Local inference executes a model on the user hardware rather than transmitting the input to a remote inference provider.
+
+This can reduce exposure to network interception and to storage by an external inference service.
+
+The hardware still needs appropriate operating-system, driver, and physical security controls.
+
+A model running locally does not automatically make every input safe or every output truthful.
+
+Users should still review the model provider terms, data licenses, and applicable privacy requirements.
+
+Benchmarking should use fixed prompts, deterministic sampling settings, and recorded quality checks.
+
+Performance measurements should report context length, memory use, and the engine version alongside speed.
+
+Speculative drafting can change speed but must be checked for acceptance rate and output correctness.
+
+A larger context window is useful only when the prompt actually uses the additional tokens.
+
+Repeated short prompts are not sufficient evidence of long-context performance.
+
+Reproducible experiments preserve the model revision, quantization, and exact command configuration.
+
+Results should distinguish measured observations from expectations and limitations.
+
+No single benchmark establishes a universal best configuration for every workload.
+
+The final recommendation should identify the tested hardware, driver, and software environment.
+
+Any driver or bootloader change requires separate review and should not be made implicitly.
+
+Container device access should be limited to the devices required by the inference engine.
+
+The API should be bound to a local address unless remote access is explicitly required.
+
+Model weights and caches should remain outside source control.
+
+Raw logs should be retained only when they are useful and should be excluded from Git.
+
+Each experiment should have a result record and a corresponding commit.
+
+Local inference executes a model on the user hardware rather than transmitting the input to a remote inference provider.
+
+This can reduce exposure to network interception and to storage by an external inference service.
+
+The hardware still needs appropriate operating-system, driver, and physical security controls.
+
+A model running locally does not automatically make every input safe or every output truthful.
+
+Users should still review the model provider terms, data licenses, and applicable privacy requirements.
+
+Benchmarking should use fixed prompts, deterministic sampling settings, and recorded quality checks.
+
+Performance measurements should report context length, memory use, and the engine version alongside speed.
+
+Speculative drafting can change speed but must be checked for acceptance rate and output correctness.
+
+A larger context window is useful only when the prompt actually uses the additional tokens.
+
+Repeated short prompts are not sufficient evidence of long-context performance.
+
+Reproducible experiments preserve the model revision, quantization, and exact command configuration.
+
+Results should distinguish measured observations from expectations and limitations.
+
+No single benchmark establishes a universal best configuration for every workload.
+
+The final recommendation should identify the tested hardware, driver, and software environment.
+
+Any driver or bootloader change requires separate review and should not be made implicitly.
+
+Container device access should be limited to the devices required by the inference engine.
+
+The API should be bound to a local address unless remote access is explicitly required.
+
+Model weights and caches should remain outside source control.
+
+Raw logs should be retained only when they are useful and should be excluded from Git.
+
+Each experiment should have a result record and a corresponding commit.
+
+Local inference executes a model on the user hardware rather than transmitting the input to a remote inference provider.
+
+This can reduce exposure to network interception and to storage by an external inference service.
+
+The hardware still needs appropriate operating-system, driver, and physical security controls.
+
+A model running locally does not automatically make every input safe or every output truthful.
+
+Users should still review the model provider terms, data licenses, and applicable privacy requirements.
+
+Benchmarking should use fixed prompts, deterministic sampling settings, and recorded quality checks.
+
+Performance measurements should report context length, memory use, and the engine version alongside speed.
+
+Speculative drafting can change speed but must be checked for acceptance rate and output correctness.
+
+A larger context window is useful only when the prompt actually uses the additional tokens.
+
+Repeated short prompts are not sufficient evidence of long-context performance.
+
+Reproducible experiments preserve the model revision, quantization, and exact command configuration.
+
+Results should distinguish measured observations from expectations and limitations.
+
+No single benchmark establishes a universal best configuration for every workload.
+
+The final recommendation should identify the tested hardware, driver, and software environment.
+
+Any driver or bootloader change requires separate review and should not be made implicitly.
+
+Container device access should be limited to the devices required by the inference engine.
+
+The API should be bound to a local address unless remote access is explicitly required.
+
+Model weights and caches should remain outside source control.
+
+Raw logs should be retained only when they are useful and should be excluded from Git.
+
+Each experiment should have a result record and a corresponding commit.
+
+Local inference executes a model on the user hardware rather than transmitting the input to a remote inference provider.
+
+This can reduce exposure to network interception and to storage by an external inference service.
+
+The hardware still needs appropriate operating-system, driver, and physical security controls.
+
+A model running locally does not automatically make every input safe or every output truthful.
+
+Users should still review the model provider terms, data licenses, and applicable privacy requirements.
+
+Benchmarking should use fixed prompts, deterministic sampling settings, and recorded quality checks.
+
+Performance measurements should report context length, memory use, and the engine version alongside speed.
+
+Speculative drafting can change speed but must be checked for acceptance rate and output correctness.
+
+A larger context window is useful only when the prompt actually uses the additional tokens.
+
+Repeated short prompts are not sufficient evidence of long-context performance.
+
+Reproducible experiments preserve the model revision, quantization, and exact command configuration.
+
+Results should distinguish measured observations from expectations and limitations.
+
+No single benchmark establishes a universal best configuration for every workload.
+
+The final recommendation should identify the tested hardware, driver, and software environment.
+
+Any driver or bootloader change requires separate review and should not be made implicitly.
+
+Container device access should be limited to the devices required by the inference engine.
+
+The API should be bound to a local address unless remote access is explicitly required.
+
+Model weights and caches should remain outside source control.
+
+Raw logs should be retained only when they are useful and should be excluded from Git.
+
+Each experiment should have a result record and a corresponding commit.
+
+Local inference executes a model on the user hardware rather than transmitting the input to a remote inference provider.
+
+This can reduce exposure to network interception and to storage by an external inference service.
+
+The hardware still needs appropriate operating-system, driver, and physical security controls.
+
+A model running locally does not automatically make every input safe or every output truthful.
+
+Users should still review the model provider terms, data licenses, and applicable privacy requirements.
+
+Benchmarking should use fixed prompts, deterministic sampling settings, and recorded quality checks.
+
+Performance measurements should report context length, memory use, and the engine version alongside speed.
+
+Speculative drafting can change speed but must be checked for acceptance rate and output correctness.
+
+A larger context window is useful only when the prompt actually uses the additional tokens.
+
+Repeated short prompts are not sufficient evidence of long-context performance.
+
+Reproducible experiments preserve the model revision, quantization, and exact command configuration.
+
+Results should distinguish measured observations from expectations and limitations.
+
+No single benchmark establishes a universal best configuration for every workload.
+
+The final recommendation should identify the tested hardware, driver, and software environment.
+
+Any driver or bootloader change requires separate review and should not be made implicitly.
+
+Container device access should be limited to the devices required by the inference engine.
+
+The API should be bound to a local address unless remote access is explicitly required.
+
+Model weights and caches should remain outside source control.
+
+Raw logs should be retained only when they are useful and should be excluded from Git.
+
+Each experiment should have a result record and a corresponding commit.
+
+Local inference executes a model on the user hardware rather than transmitting the input to a remote inference provider.
+
+This can reduce exposure to network interception and to storage by an external inference service.
+
+The hardware still needs appropriate operating-system, driver, and physical security controls.
+
+A model running locally does not automatically make every input safe or every output truthful.
+
+Users should still review the model provider terms, data licenses, and applicable privacy requirements.
+
+Benchmarking should use fixed prompts, deterministic sampling settings, and recorded quality checks.
+
+Performance measurements should report context length, memory use, and the engine version alongside speed.
+
+Speculative drafting can change speed but must be checked for acceptance rate and output correctness.
+
+A larger context window is useful only when the prompt actually uses the additional tokens.
+
+Repeated short prompts are not sufficient evidence of long-context performance.
+
+Reproducible experiments preserve the model revision, quantization, and exact command configuration.
+
+Results should distinguish measured observations from expectations and limitations.
+
+No single benchmark establishes a universal best configuration for every workload.
+
+The final recommendation should identify the tested hardware, driver, and software environment.
+
+Any driver or bootloader change requires separate review and should not be made implicitly.
+
+Container device access should be limited to the devices required by the inference engine.
+
+The API should be bound to a local address unless remote access is explicitly required.
+
+Model weights and caches should remain outside source control.
+
+Raw logs should be retained only when they are useful and should be excluded from Git.
+
+Each experiment should have a result record and a corresponding commit.
+
+Local inference executes a model on the user hardware rather than transmitting the input to a remote inference provider.
+
+This can reduce exposure to network interception and to storage by an external inference service.
+
+The hardware still needs appropriate operating-system, driver, and physical security controls.
+
+A model running locally does not automatically make every input safe or every output truthful.
+
+Users should still review the model provider terms, data licenses, and applicable privacy requirements.
+
+Benchmarking should use fixed prompts, deterministic sampling settings, and recorded quality checks.
+
+Performance measurements should report context length, memory use, and the engine version alongside speed.
+
+Speculative drafting can change speed but must be checked for acceptance rate and output correctness.
+
+A larger context window is useful only when the prompt actually uses the additional tokens.
+
+Repeated short prompts are not sufficient evidence of long-context performance.
+
+Reproducible experiments preserve the model revision, quantization, and exact command configuration.
+
+Results should distinguish measured observations from expectations and limitations.
+
+No single benchmark establishes a universal best configuration for every workload.
+
+The final recommendation should identify the tested hardware, driver, and software environment.
+
+Any driver or bootloader change requires separate review and should not be made implicitly.
+
+Container device access should be limited to the devices required by the inference engine.
+
+The API should be bound to a local address unless remote access is explicitly required.
+
+Model weights and caches should remain outside source control.
+
+Raw logs should be retained only when they are useful and should be excluded from Git.
+
+Each experiment should have a result record and a corresponding commit.
+
+Return REFERENCE_ID exactly and explain in one sentence why the fixed prompt is useful.
