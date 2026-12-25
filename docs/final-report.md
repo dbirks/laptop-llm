@@ -147,14 +147,18 @@ The coding rows use the same prompt file but have a one-token difference in API-
 
 ### 4B baselines and concurrency
 
-The earlier host baselines used a 112-token context and 64 generated tokens. They are useful for engine comparison but are not quality-equivalent to the later Docker runs:
+The earlier host baselines used a 112-token context and a 64-token generation limit. They are useful for engine comparison but are not quality-equivalent to the later Docker runs:
 
 | Engine / run | Prompt | Prompt tok/s | Generation tok/s | TTFT | Quality |
 |---|---|---:|---:|---|---|
-| InferZero host | Coding | 275.3 | 22.24 | 94.4 ms | Fail: repeated function definition |
-| llama.cpp Vulkan host | Coding | 15.9 | 10.7 | Not reported | Fail: truncated thinking trace |
-| InferZero host | Prose | 181.4 | 22.19 | 93.7 ms | Pass: coherent three-sentence answer |
-| llama.cpp Vulkan host | Prose | 38.8 | 11.2 | Not reported | Fail: truncated thinking trace |
+| InferZero host (original) | Coding | 275.3 | 22.24 | 94.4 ms | Fail: repeated function definition |
+| llama.cpp Vulkan host (original) | Coding | 15.9 | 10.7 | Not captured by original wrapper | Fail: truncated thinking trace |
+| llama.cpp Vulkan host (instrumented repeat) | Coding | 45.2 | 11.4 | 2.787 s process start; 0.279 s after thinking | Fail: truncated thinking trace |
+| InferZero host (original) | Prose | 181.4 | 22.19 | 93.7 ms | Pass: coherent three-sentence answer |
+| llama.cpp Vulkan host (original) | Prose | 38.8 | 11.2 | Not captured by original wrapper | Fail: truncated thinking trace |
+| llama.cpp Vulkan host (instrumented repeat) | Prose | 34.8 | 11.2 | 2.760 s process start; 0.268 s after thinking | Fail: truncated thinking trace |
+
+The original llama.cpp logs did not include TTFT/RSS instrumentation. The separately labeled instrumented repeats measured maximum RSS of 2.903 GiB for coding and 2.903 GiB for prose; original and repeat logs and metrics are retained under `results/raw/`.
 
 The Docker smoke test in experiment 008 verified Intel Level Zero/OpenCL execution inside the container, but its 64-token limit was consumed by reasoning and it produced empty visible content; it is recorded as a quality failure, not a successful quality benchmark.
 
@@ -193,7 +197,7 @@ For the 4B Docker runs, the single container used 7.932 GiB after the request an
 - vLLM was not prioritized because the stable Intel XPU validation list does not include Meteor Lake iGPUs. NInfer and Infernix were not assumed to be Intel-compatible.
 - The GitHub remote is not configured because the owner and repository name require explicit confirmation. This report and the repository are local only; no private repository was created or pushed.
 - Model weights, caches, credentials, recordings, `.pi/`, and raw logs are excluded from Git. The audit found no tracked model, cache, credential, or large raw artifacts.
-- The early 4B host baseline used a short 112-token context and had quality failures for coding and llama.cpp prose. Those results must not be treated as quality-equivalent to the later Docker measurements.
+- The early 4B host baselines used a short 112-token context and a 64-token generation limit. The llama.cpp instrumented repeats also ended with truncated thinking. Those results must not be treated as quality-equivalent to the later Docker measurements.
 
 ## Requirement-to-evidence checklist
 
@@ -206,7 +210,7 @@ For the 4B Docker runs, the single container used 7.932 GiB after the request an
 | Docker `/dev/dri` and Intel Level Zero/OpenCL compatibility tested and documented | Initial device check in `results/000-compatibility.md`; actual container execution in `results/008-docker-4b-smoke.md`; subsequent Qwen4 container runs in `results/010`–`results/028`. |
 | Benchmarks use comparable prompts/settings and include quality checks | Fixed files in `experiments/prompts/`; sampling settings and per-run quality checks are recorded in each `results/` file. The comparison tables above label prompt-count, context, generation-length, and TTFT-source limitations. |
 | Final report contains exact Compose file, commands, expected performance, memory requirements, and limitations | This report contains the verbatim `compose.yml`, startup and API commands, measured reference performance, memory figures, and the limitations above. |
-| Each iteration has a corresponding commit | The iteration records have corresponding commits, including `b75f1c9` (Docker smoke), `0c718b4` (plain baseline), `e6f6269`/`392cc7f`/`7611048` (MTP depths), `bedbe22`/`6775da1`/`a62bffb` (fast depths), `b0fe25e` (plateau), `7f431d2` (single 4B), and `ab7acc2` (concurrent pair). Metadata-only corrections for older setup and baseline records were committed separately and did not alter benchmark measurements. |
+| Each iteration has a corresponding commit | The iteration records have corresponding commits, including `b75f1c9` (Docker smoke), `0c718b4` (plain baseline), `e6f6269`/`392cc7f`/`7611048` (MTP depths), `bedbe22`/`6775da1`/`a62bffb` (fast depths), `b0fe25e` (plateau), `7f431d2` (single 4B), and `ab7acc2` (concurrent pair). Metadata-only corrections for older setup records and measurement corrections for iterations 004, 006, and 011–015 were committed separately; original raw logs are retained. |
 | Safety and artifact boundaries | No i915/xe or GRUB change, no host package installation, no existing-service shutdown, no multiple 35B MoE concurrency. Experiment containers were stopped by exact IDs. `.gitignore` excludes `.pi/`, `.inferzero/`, `results/raw/`, model artifacts, credentials, and recordings. |
 
 ### Verification commands and audit result
@@ -226,4 +230,4 @@ done
 git ls-files '.pi/**' '.inferzero/**' 'results/raw/**'
 ```
 
-Both Compose validations returned `OK`. The results-file audit printed no `NO COMMIT` lines, and the tracked-artifact audit printed no sensitive or large paths. A semantic field audit found every numbered record contains the required fields or explicit not-applicable/not-reported entries. Metadata-only corrections for older setup and baseline records were committed separately; they add explicit driver and not-applicable fields without changing benchmark measurements. The final report and documentation updates are committed separately from those iteration records.
+Both Compose validations returned `OK`. The results-file audit printed no `NO COMMIT` lines, and the tracked-artifact audit printed no sensitive or large paths. A semantic field audit found every numbered record contains the required fields or explicit not-applicable/not-reported entries. Metadata-only corrections for older setup records and measurement corrections for iterations 004, 006, and 011–015 were committed separately; original and repeat raw logs are retained. The final report and documentation updates are committed separately from those iteration records.
