@@ -153,14 +153,14 @@ The earlier host baselines used a 112-token context and a 64-token generation li
 |---|---|---:|---:|---|---|
 | InferZero host (original) | Coding | 275.3 | 22.24 | 94.4 ms | Fail: repeated function definition |
 | llama.cpp Vulkan host (original) | Coding | 15.9 | 10.7 | Not captured by original wrapper | Fail: truncated thinking trace |
-| llama.cpp Vulkan host (instrumented repeat) | Coding | 45.2 | 11.4 | 2.787 s process start; 0.279 s after thinking | Fail: truncated thinking trace |
+| llama.cpp Vulkan host (reproducible repeat) | Coding | 50.0 | 11.1 | 2.788 s process start; 0.274 s after thinking | Fail: truncated thinking trace |
 | InferZero host (original) | Prose | 181.4 | 22.19 | 93.7 ms | Pass: coherent three-sentence answer |
 | llama.cpp Vulkan host (original) | Prose | 38.8 | 11.2 | Not captured by original wrapper | Fail: truncated thinking trace |
-| llama.cpp Vulkan host (instrumented repeat) | Prose | 34.8 | 11.2 | 2.760 s process start; 0.268 s after thinking | Fail: truncated thinking trace |
+| llama.cpp Vulkan host (reproducible repeat) | Prose | 39.2 | 11.2 | 2.728 s process start; 0.276 s after thinking | Fail: truncated thinking trace |
 
-The original llama.cpp logs did not include TTFT/RSS instrumentation. The separately labeled instrumented repeats measured maximum RSS of 2.903 GiB for coding and 2.903 GiB for prose; original and repeat logs and metrics are retained under `results/raw/`.
+The original llama.cpp logs did not include TTFT/RSS instrumentation. The separately labeled reproducible repeats measured maximum RSS of 2.903 GiB for coding and 2.903 GiB for prose. Their exact commands, tracked wrapper source (`experiments/instrument_llamacpp.py`), logs, and metrics are recorded in experiments 004 and 006 and retained under `results/raw/`.
 
-The Docker smoke test in experiment 008 verified Intel Level Zero/OpenCL execution inside the container, but its 64-token limit was consumed by reasoning and it produced empty visible content; it is recorded as a quality failure, not a successful quality benchmark.
+The Docker smoke test in experiment 008 verified Intel Level Zero/OpenCL execution inside the container, with server-reported first-token latency of 0.17 seconds (curl first-byte latency was 1.291158 seconds). Its 64-token limit was consumed by reasoning and it produced empty visible content; it is recorded as a quality failure, not a successful quality benchmark.
 
 For the controlled long-prompt 4B Docker comparison:
 
@@ -205,12 +205,12 @@ For the 4B Docker runs, the single container used 7.932 GiB after the request an
 |---|---|
 | Local Git repository with reproducible Compose and experiment configurations | `compose.yml`, `docker/Dockerfile`, `docker/entrypoint.sh`, and `experiments/prompts/`; Git history on `main`. |
 | Research notes distinguish official, developer-reported, and independent evidence | `docs/research.md` separates official documentation, developer-reported and independent performance evidence, and local checks; sources are listed at the end. |
-| Bounded iterations completed or a documented plateau reached | Qwen4 tuning experiments 010–028 (19 experiments), with the plateau decision recorded in `results/029-plateau.md` (commit `8306fd1`). Experiments 030–031 are subsequent safety/concurrency checks, not additional tuning. |
+| Bounded iterations completed or a documented plateau reached | Qwen4 tuning experiments 010–028 (19 experiments), with the plateau decision recorded in `results/029-plateau.md` (commit `236b682`). Experiments 030–031 are subsequent safety/concurrency checks, not additional tuning. |
 | Every iteration, including failures, has a results file and corresponding commit | `results/000`–`results/031`, including download failures, the Docker smoke-test quality failure, and the 4B baselines. The audit command below found a commit for every results file. |
 | Docker `/dev/dri` and Intel Level Zero/OpenCL compatibility tested and documented | Initial device check in `results/000-compatibility.md`; actual container execution in `results/008-docker-4b-smoke.md`; subsequent Qwen4 container runs in `results/010`–`results/028`. |
 | Benchmarks use comparable prompts/settings and include quality checks | Fixed files in `experiments/prompts/`; sampling settings and per-run quality checks are recorded in each `results/` file. The comparison tables above label prompt-count, context, generation-length, and TTFT-source limitations. |
 | Final report contains exact Compose file, commands, expected performance, memory requirements, and limitations | This report contains the verbatim `compose.yml`, startup and API commands, measured reference performance, memory figures, and the limitations above. |
-| Each iteration has a corresponding commit | Each numbered iteration has exactly one commit in Git history, including `77ce6cf` (Docker smoke), `0ae6070` (plain baseline), `e8aa69f`/`862ee0a`/`7aa33cd` (MTP depths), `63b64e1`/`90b5399`/`c885ad0` (fast depths), `8306fd1` (plateau), `360acc0` (single 4B), and `24e8aee` (concurrent pair). Metadata and measurement corrections for older setup records and iterations 004, 006, and 011–015 were consolidated into the corresponding iteration commits; original and repeat raw logs are retained. |
+| Each iteration has a corresponding commit | Each numbered iteration has exactly one commit in Git history, including `d5cdd27` (Docker smoke), `d4e2cf9` (plain baseline), `f5360c1`/`2e1b831`/`f0d76f5` (MTP depths), `df30d0d`/`8f984d1`/`583a689` (fast depths), `236b682` (plateau), `14a91d3` (single 4B), and `03ba682` (concurrent pair). Metadata and measurement corrections for older setup records and iterations 004, 006, and 011–015 were consolidated into the corresponding iteration commits; original and repeat raw logs are retained. |
 | Safety and artifact boundaries | No i915/xe or GRUB change, no host package installation, no existing-service shutdown, no multiple 35B MoE concurrency. Experiment containers were stopped by exact IDs. `.gitignore` excludes `.pi/`, `.inferzero/`, `results/raw/`, model artifacts, credentials, and recordings. |
 
 ### Verification commands and audit result
