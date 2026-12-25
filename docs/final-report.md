@@ -205,12 +205,12 @@ For the 4B Docker runs, the single container used 7.932 GiB after the request an
 |---|---|
 | Local Git repository with reproducible Compose and experiment configurations | `compose.yml`, `docker/Dockerfile`, `docker/entrypoint.sh`, and `experiments/prompts/`; Git history on `main`. |
 | Research notes distinguish official, developer-reported, and independent evidence | `docs/research.md` separates official documentation, developer-reported and independent performance evidence, and local checks; sources are listed at the end. |
-| Bounded iterations completed or a documented plateau reached | Qwen4 tuning experiments 010–028 (19 experiments), with the plateau decision recorded in `results/029-plateau.md` (commit `b0fe25e`). Experiments 030–031 are subsequent safety/concurrency checks, not additional tuning. |
+| Bounded iterations completed or a documented plateau reached | Qwen4 tuning experiments 010–028 (19 experiments), with the plateau decision recorded in `results/029-plateau.md` (commit `8306fd1`). Experiments 030–031 are subsequent safety/concurrency checks, not additional tuning. |
 | Every iteration, including failures, has a results file and corresponding commit | `results/000`–`results/031`, including download failures, the Docker smoke-test quality failure, and the 4B baselines. The audit command below found a commit for every results file. |
 | Docker `/dev/dri` and Intel Level Zero/OpenCL compatibility tested and documented | Initial device check in `results/000-compatibility.md`; actual container execution in `results/008-docker-4b-smoke.md`; subsequent Qwen4 container runs in `results/010`–`results/028`. |
 | Benchmarks use comparable prompts/settings and include quality checks | Fixed files in `experiments/prompts/`; sampling settings and per-run quality checks are recorded in each `results/` file. The comparison tables above label prompt-count, context, generation-length, and TTFT-source limitations. |
 | Final report contains exact Compose file, commands, expected performance, memory requirements, and limitations | This report contains the verbatim `compose.yml`, startup and API commands, measured reference performance, memory figures, and the limitations above. |
-| Each iteration has a corresponding commit | The iteration records have corresponding commits, including `b75f1c9` (Docker smoke), `0c718b4` (plain baseline), `e6f6269`/`392cc7f`/`7611048` (MTP depths), `bedbe22`/`6775da1`/`a62bffb` (fast depths), `b0fe25e` (plateau), `7f431d2` (single 4B), and `ab7acc2` (concurrent pair). Metadata-only corrections for older setup records and measurement corrections for iterations 004, 006, and 011–015 were committed separately; original raw logs are retained. |
+| Each iteration has a corresponding commit | Each numbered iteration has exactly one commit in Git history, including `77ce6cf` (Docker smoke), `0ae6070` (plain baseline), `e8aa69f`/`862ee0a`/`7aa33cd` (MTP depths), `63b64e1`/`90b5399`/`c885ad0` (fast depths), `8306fd1` (plateau), `360acc0` (single 4B), and `24e8aee` (concurrent pair). Metadata and measurement corrections for older setup records and iterations 004, 006, and 011–015 were consolidated into the corresponding iteration commits; original and repeat raw logs are retained. |
 | Safety and artifact boundaries | No i915/xe or GRUB change, no host package installation, no existing-service shutdown, no multiple 35B MoE concurrency. Experiment containers were stopped by exact IDs. `.gitignore` excludes `.pi/`, `.inferzero/`, `results/raw/`, model artifacts, credentials, and recordings. |
 
 ### Verification commands and audit result
@@ -223,11 +223,12 @@ INFERZERO_MODEL=qwen4 INFERZERO_DRAFT=mtp \
 INFERZERO_SERVER_ARGS='--ctx 8192 --mtp-drafts 2 --fast' \
   docker compose -f compose.yml config --quiet
 
-for f in results/*.md; do
-  git log -1 --format=%H -- "$f" | grep -q . || echo "NO COMMIT: $f"
+for f in results/[0-9][0-9][0-9]-*.md; do
+  count=$(git log --format=%H -- "$f" | wc -l)
+  if [ "$count" -ne 1 ]; then echo "COMMIT COUNT $count: $f"; fi
 done
 
 git ls-files '.pi/**' '.inferzero/**' 'results/raw/**'
 ```
 
-Both Compose validations returned `OK`. The results-file audit printed no `NO COMMIT` lines, and the tracked-artifact audit printed no sensitive or large paths. A semantic field audit found every numbered record contains the required fields or explicit not-applicable/not-reported entries. Metadata-only corrections for older setup records and measurement corrections for iterations 004, 006, and 011–015 were committed separately; original and repeat raw logs are retained. The final report and documentation updates are committed separately from those iteration records.
+Both Compose validations returned `OK`. The results-file audit found exactly one commit for every numbered results file, and the tracked-artifact audit printed no sensitive or large paths. A semantic field audit found every numbered record contains the required fields or explicit not-applicable/not-reported entries. Metadata and measurement corrections for older setup records and iterations 004, 006, and 011–015 were consolidated into the corresponding iteration commits; original and repeat raw logs are retained. The final report and documentation updates are committed separately from those iteration records.
