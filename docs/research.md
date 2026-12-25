@@ -17,7 +17,7 @@ Research snapshot: 2026-12-24. This file separates official documentation, devel
 - Current kernel driver: `i915`; Vulkan Intel Arc/MTL is working through Mesa `26.3.1-arch1.3`.
 - Docker `29.10.1` and Compose `5.8.1` are installed and the Docker daemon is available.
 - A minimal command using the existing `debian:trixie-slim` image was run with `--device=/dev/dri:/dev/dri`. It succeeded and could read both `/dev/dri/card1` and `/dev/dri/renderD128` inside the container.
-- This proves device-node passthrough only. It does **not** prove Intel Level Zero/OpenCL initialization, InferZero execution, or model compatibility inside the container. No InferZero container, model download, or inference run has been performed yet.
+- The initial device check proved passthrough only. Subsequent pinned InferZero Docker experiments verified Intel Level Zero/OpenCL execution inside the container and successful inference; see `results/008-docker-4b-smoke.md` and `results/010-qwen4-docker-plain-coding.md` through `results/031-4b-docker-concurrent-pair.md`.
 
 ## Qwen4 model and drafting artifacts
 
@@ -33,15 +33,15 @@ Research snapshot: 2026-12-24. This file separates official documentation, devel
 - [vLLM stable Intel XPU documentation](https://docs.vllm.ai/en/stable/models/hardware_supported_models/xpu/) lists validated Intel Arc Pro B-series hardware, not Meteor Lake integrated Arc. vLLM is therefore not a priority baseline for this host.
 - NInfer and Infernix are CUDA/NVIDIA-oriented projects; no Intel Arc suitability is assumed without verified support.
 
-## Reported performance evidence
+## Developer-reported and independent performance evidence
 
 - InferZero's README reports developer measurements on a Core Ultra 5 125H with Windows and 32 GB LPDDR5x. Those results are not directly comparable to this 165H/Linux host.
 - [InferZero issue #129](https://github.com/rizagp/inferzero/issues/129) contains Meteor Lake reports with mixed MTP results, including a paired report favoring two drafts and an earlier report finding MTP slower. Release version, cache warmth, workload, and driver must be controlled in local comparisons.
 - No speed estimate from another machine is treated as a verified result for this host.
 
-## Next validation step
+## Completed validation
 
-Build or run the official InferZero container with a pinned release and a small supported model, first checking Level Zero/OpenCL initialization and `/dev/dri` access. Keep the first inference run sequential and record the exact container, release, driver, model, configuration, and metrics. Do not change the host i915/xe driver or GRUB configuration without approval.
+The pinned InferZero image was built successfully, and the 4B Docker smoke test verified Intel Level Zero/OpenCL execution inside the container. Qwen4 Docker experiments covered plain decoding, MTP depths, precise/fast modes, context sizes, DFlash2, long prompts, and safe 4B concurrency. The final comparison and recommended configuration are in [the final report](final-report.md). No driver or GRUB changes were made.
 
 ## Sources
 

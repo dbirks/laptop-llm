@@ -4,16 +4,16 @@ Private, reproducible local-inference experiments for an Intel Core Ultra 7 165H
 
 ## Status
 
-- Local Git repository: initialized for experiment tracking.
+- Local Git repository: initialized and populated with reproducible configurations, experiment records, and commits.
 - GitHub remote: not configured. The GitHub owner and repository name require explicit confirmation before a private repo is created or pushed.
-- Current focus: InferZero with Qwen4 UD-IQ4_XS and its built-in updated MTP head, with llama.cpp Vulkan or Ollama as baselines.
+- Benchmark series: completed through the documented plateau and safe 4B concurrency checks. See the [final report](docs/final-report.md).
 
-## Planned work
+## Repository contents
 
-1. Verify engine, model, Intel driver, and Docker `/dev/dri` compatibility.
-2. Create reproducible `compose.yml` configurations and an experiment results schema.
-3. Run bounded baseline and tuning iterations, committing each result, including failures.
-4. Evaluate safe concurrency and produce a final comparison with the best verified configuration.
+- `compose.yml` and `docker/`: pinned InferZero Docker configuration.
+- `experiments/prompts/`: fixed coding, prose, and long-context prompts.
+- `results/`: iteration records, baseline summary, and result protocol; raw responses remain ignored.
+- `docs/research.md`: official, developer-reported, independent, and local evidence.
 
 Model weights, caches, credentials, recordings, and large raw logs are excluded by `.gitignore`.
 

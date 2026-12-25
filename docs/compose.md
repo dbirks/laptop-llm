@@ -16,7 +16,7 @@ The default model is the small `4b` catalog model for a future runtime smoke tes
 - The pinned image `local-llm/inferzero:2026.12.24.01` was built successfully (`e7da4d21ae60`).
 - A 4B container smoke test succeeded: the health endpoint returned `status=ok`, Intel OpenCL kernels compiled through Level Zero, and the chat API returned HTTP 200. Metrics and the quality-check limitation are recorded in `results/008-docker-4b-smoke.md`.
 - The smoke-test container was stopped by its exact container ID after the test. The Dockerfile installs packages inside the image only; no host packages or drivers were changed.
-- The Qwen4 UD-IQ4_XS model and image projector were downloaded and integrity-checked; see `results/009-qwen4-download-success.md`. Qwen4 container experiments are the next step.
+- The Qwen4 UD-IQ4_XS model and image projector were downloaded and integrity-checked; see `results/009-qwen4-download-success.md`. Qwen4 Docker experiments, precision/MTP/context/DFlash2 comparisons, a long-prompt run, and safe 4B concurrency checks are recorded in `results/010`–`results/031`; see the [final report](final-report.md).
 
 ## Safety and troubleshooting
 
