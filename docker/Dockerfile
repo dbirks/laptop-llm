@@ -2,7 +2,8 @@
 # Copyright 2026 rizagp. Apache License 2.0; see ../LICENSE and NOTICE.
 FROM ubuntu:24.04
 ARG INFERZERO_RELEASE=2026.12.30.01
-ENV DEBIAN_FRONTEND=noninteractive
+ENV DEBIAN_FRONTEND=noninteractive \
+    HF_HUB_CACHE=/root/.cache/huggingface
 
 RUN set -e; apt-get update; apt-get install -y --no-install-recommends ca-certificates curl; \
     fp=$(curl -fsSL https://api.launchpad.net/1.0/~kobuk-team/+archive/ubuntu/intel-graphics \

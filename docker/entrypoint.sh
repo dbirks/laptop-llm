@@ -14,7 +14,7 @@ for o in ${OPTIONS//,/ }; do
     *) opts+=(--opt "$o");;
   esac
 done
-# The published host port is restricted to 127.0.0.1 by compose.yml.
+# The published host port is restricted to 127.0.0.1 by compose.yaml.
 # shellcheck disable=SC2086
 ./zero-launcher.sh --model "${MODEL:-4b}" --host 0.0.0.0 --port "${PORT:-8090}" --gpus "${GPUS:-1}" \
   --no-browser --yes --no-saved-options ${opts[@]+"${opts[@]}"} -- ${SERVER_ARGS:-} &

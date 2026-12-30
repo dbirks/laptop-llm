@@ -3,7 +3,6 @@ services:
     build:
       context: ./docker
       args:
-        # Pinned for reproducibility; override deliberately for an experiment.
         INFERZERO_RELEASE: "2026.12.30.01"
     image: local-llm/inferzero:2026.12.30.01
     init: true
@@ -13,17 +12,10 @@ services:
       - /dev/dri:/dev/dri
     ports:
       - "127.0.0.1:8090:8090"
-    environment:
-      MODEL: ${INFERZERO_MODEL:-4b}
-      MODE: ${INFERZERO_MODE:-}
-      HF_HUB_CACHE: /root/.cache/huggingface
-      SEL_DRAFT: ${INFERZERO_DRAFT:-}
-      GPUS: "1"
-      PORT: "8090"
-      SERVER_ARGS: ${INFERZERO_SERVER_ARGS:-}
-      OPTIONS: ${INFERZERO_OPTIONS:-}
+    env_file:
+      - path: .env
+        required: false
     volumes:
-      # The host cache is ignored by Git and contains the experiment models.
       - ./.inferzero/hf-cache:/root/.cache/huggingface
       - inferzero-state:/root/.inferzero
 
@@ -46,7 +38,6 @@ services:
       - inferzero
       - inferzero-proxy
     ports:
-      # Local test access only; anonymous access is read-only Viewer.
       - "127.0.0.1:3000:3000"
       - "127.0.0.1:9090:9090"
     environment:
