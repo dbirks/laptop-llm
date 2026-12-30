@@ -10,16 +10,18 @@ Reproducible local-inference experiments and observability stack for an Intel Co
 ## Quick start
 
 ```bash
-# Run InferZero only (recommended balanced Qwen4 settings)
-INFERZERO_MODEL=qwen4 INFERZERO_DRAFT=mtp \
-INFERZERO_SERVER_ARGS='--ctx 8192 --mtp-drafts 2 --fast' \
+# Run InferZero only (InferZero 2026.12.30.01 uses --mode fast|balanced|precise)
+INFERZERO_MODEL=qwen4 INFERZERO_MODE=balanced INFERZERO_DRAFT=mtp \
+INFERZERO_SERVER_ARGS='--ctx 8192 --mtp-drafts 2' \
   docker compose up -d inferzero
 
 # Or start InferZero plus Grafana (http://127.0.0.1:3000) and Prometheus (http://127.0.0.1:9090)
-INFERZERO_MODEL=qwen4 INFERZERO_DRAFT=mtp \
-INFERZERO_SERVER_ARGS='--ctx 8192 --mtp-drafts 2 --fast' \
+INFERZERO_MODEL=qwen4 INFERZERO_MODE=balanced INFERZERO_DRAFT=mtp \
+INFERZERO_SERVER_ARGS='--ctx 8192 --mtp-drafts 2' \
   docker compose up -d
 ```
+
+For Qwen4 mode trade-offs (`INFERZERO_MODE=fast|balanced|precise`), see [docs/compose.md](docs/compose.md).
 
 Grafana is provisioned with the **InferZero Local LLM** dashboard at `http://127.0.0.1:3000/d/inferzero-local/inferzero-local-llm` with read-only anonymous `Viewer` access on loopback.
 

@@ -1,8 +1,7 @@
 # Adapted from https://github.com/rizagp/inferzero/blob/main/docker/Dockerfile
-# Copyright 2026 rizagp. Apache License 2.0; see NOTICE and LICENSE.
-# Building this image installs packages inside the container. Do not build without approval.
+# Copyright 2026 rizagp. Apache License 2.0; see ../LICENSE and NOTICE.
 FROM ubuntu:24.04
-ARG INFERZERO_RELEASE=2026.12.24.01
+ARG INFERZERO_RELEASE=2026.12.30.01
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN set -e; apt-get update; apt-get install -y --no-install-recommends ca-certificates curl; \
@@ -15,12 +14,13 @@ RUN set -e; apt-get update; apt-get install -y --no-install-recommends ca-certif
     printf 'Types: deb\nURIs: https://ppa.launchpadcontent.net/kobuk-team/intel-graphics/ubuntu\nSuites: %s\nComponents: main\nSigned-By: /etc/apt/keyrings/kobuk-team.asc\n' \
       "$VERSION_CODENAME" > /etc/apt/sources.list.d/kobuk-team.sources; \
     apt-get update && apt-get install -y --no-install-recommends \
-      intel-opencl-icd libze-intel-gpu1 libze1 ocl-icd-libopencl1 libgomp1 ffmpeg \
+      intel-opencl-icd libze-intel-gpu1 libze1 ocl-icd-libopencl1 libgomp1 ffmpeg pciutils \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /opt
 RUN set -e; \
-    api=https://api.github.com/repos/rizagp/inferzero/releases/tags/$INFERZERO_RELEASE; \
+    if [ "$INFERZERO_RELEASE" = "latest" ]; then api=https://api.github.com/repos/rizagp/inferzero/releases/latest; \
+    else api=https://api.github.com/repos/rizagp/inferzero/releases/tags/$INFERZERO_RELEASE; fi; \
     url=$(curl -fsSL "$api" | grep -o '"browser_download_url": *"[^"]*linux-x64\.tar\.gz"' | grep -v 'kit-linux-x64' | head -1 | sed 's/.*"\(http[^"]*\)"/\1/'); \
     [ -n "$url" ] || { echo "no Linux package in release $INFERZERO_RELEASE"; exit 1; }; \
     curl -fsSL "$url" -o /tmp/iz.tar.gz && tar -xzf /tmp/iz.tar.gz -C /opt && rm /tmp/iz.tar.gz; \

@@ -4,8 +4,8 @@ services:
       context: ./docker
       args:
         # Pinned for reproducibility; override deliberately for an experiment.
-        INFERZERO_RELEASE: "2026.12.24.01"
-    image: local-llm/inferzero:2026.12.24.01
+        INFERZERO_RELEASE: "2026.12.30.01"
+    image: local-llm/inferzero:2026.12.30.01
     init: true
     restart: "no"
     stop_grace_period: 60s
@@ -15,6 +15,7 @@ services:
       - "127.0.0.1:8090:8090"
     environment:
       MODEL: ${INFERZERO_MODEL:-4b}
+      MODE: ${INFERZERO_MODE:-}
       HF_HUB_CACHE: /root/.cache/huggingface
       SEL_DRAFT: ${INFERZERO_DRAFT:-}
       GPUS: "1"
