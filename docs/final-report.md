@@ -1,7 +1,6 @@
 # Final verified comparison and recommended configuration
 
 Date: 2026-12-25  
-Repository: `/home/david/dev/local-llm`  
 Host: Intel Core Ultra 7 165H / Intel Arc Meteor Lake `8086:7d55`, 93 GiB RAM, `i915` driver
 
 ## Recommendation
@@ -16,9 +15,9 @@ This is a recommendation for the tested fixed prompts, not a universal performan
 
 If draft acceptance or output stability is more important than speed, **precise MTP 2 drafts** is the quality-oriented alternative: experiment 012 measured 26.34 generation tokens/second with 90% acceptance on coding, and experiment 021 measured 24.211 generation tokens/second with 69.64% acceptance on prose. Fast mode is experimental and has a documented potential quality trade-off; only the fixed checks described here were verified.
 
-## Exact `compose.yml`
+## Benchmark-time `compose.yml` snapshot
 
-The following is the exact contents of `compose.yml` in the repository:
+The following is the `compose.yml` configuration used during the recorded benchmark series (before the optional local Grafana/Prometheus observability services were added; see [docs/compose.md](compose.md) for the current stack):
 
 ```yaml
 services:
@@ -195,13 +194,12 @@ For the 4B Docker runs, the single container used 7.932 GiB after the request an
 - No multiple 35B MoE concurrency test was performed. Only two 4B containers were run concurrently, with resource measurements and exact-container shutdown; no four-run test was attempted.
 - Docker `/dev/dri` passthrough and actual Intel Level Zero/OpenCL execution were verified on this host and pinned image. This does not establish compatibility for every Intel Arc system or every driver version.
 - vLLM was not prioritized because the stable Intel XPU validation list does not include Meteor Lake iGPUs. NInfer and Infernix were not assumed to be Intel-compatible.
-- The GitHub remote is not configured because the owner and repository name require explicit confirmation. This report and the repository are local only; no private repository was created or pushed.
-- Model weights, caches, credentials, recordings, `.pi/`, and raw logs are excluded from Git. The audit found no tracked model, cache, credential, or large raw artifacts.
+- Model weights, caches, credentials, recordings, local tooling state, and raw logs are excluded from Git. The audit found no tracked model, cache, credential, or large raw artifacts.
 - The early 4B host baselines used a short 112-token context and a 64-token generation limit. The llama.cpp instrumented repeats also ended with truncated thinking. Those results must not be treated as quality-equivalent to the later Docker measurements.
 
-## Requirement-to-evidence checklist
+## Evidence checklist
 
-| Goal requirement | Evidence in this repository |
+| Requirement | Evidence in this repository |
 |---|---|
 | Local Git repository with reproducible Compose and experiment configurations | `compose.yml`, `docker/Dockerfile`, `docker/entrypoint.sh`, and `experiments/prompts/`; Git history on `main`. |
 | Research notes distinguish official, developer-reported, and independent evidence | `docs/research.md` separates official documentation, developer-reported and independent performance evidence, and local checks; sources are listed at the end. |
@@ -209,7 +207,7 @@ For the 4B Docker runs, the single container used 7.932 GiB after the request an
 | Every iteration, including failures, has a results file and corresponding commit | `results/000`–`results/031`, including download failures, the Docker smoke-test quality failure, and the 4B baselines. The audit command below found a commit for every results file. |
 | Docker `/dev/dri` and Intel Level Zero/OpenCL compatibility tested and documented | Initial device check in `results/000-compatibility.md`; actual container execution in `results/008-docker-4b-smoke.md`; subsequent Qwen4 container runs in `results/010`–`results/028`. |
 | Benchmarks use comparable prompts/settings and include quality checks | Fixed files in `experiments/prompts/`; sampling settings and per-run quality checks are recorded in each `results/` file. The comparison tables above label prompt-count, context, generation-length, and TTFT-source limitations. |
-| Final report contains exact Compose file, commands, expected performance, memory requirements, and limitations | This report contains the verbatim `compose.yml`, startup and API commands, measured reference performance, memory figures, and the limitations above. |
+| Final report contains the benchmark Compose file, commands, expected performance, memory requirements, and limitations | This report contains the benchmark-time `compose.yml` snapshot, startup and API commands, measured reference performance, memory figures, and the limitations above. |
 | Each iteration has a corresponding commit | Each numbered iteration has exactly one commit in Git history, including `d5cdd27` (Docker smoke), `d4e2cf9` (plain baseline), `f5360c1`/`2e1b831`/`f0d76f5` (MTP depths), `df30d0d`/`8f984d1`/`583a689` (fast depths), `236b682` (plateau), `14a91d3` (single 4B), and `03ba682` (concurrent pair). Metadata and measurement corrections for older setup records and iterations 004, 006, and 011–015 were consolidated into the corresponding iteration commits; original and repeat raw logs are retained. |
 | Safety and artifact boundaries | No i915/xe or GRUB change, no host package installation, no existing-service shutdown, no multiple 35B MoE concurrency. Experiment containers were stopped by exact IDs. `.gitignore` excludes `.pi/`, `.inferzero/`, `results/raw/`, model artifacts, credentials, and recordings. |
 

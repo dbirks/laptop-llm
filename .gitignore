@@ -1,4 +1,4 @@
-# Pi harness state and local secrets/state
+# Local tooling state and secrets
 .pi/
 .env
 .inferzero/

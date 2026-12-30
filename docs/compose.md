@@ -1,14 +1,27 @@
 # Compose configuration
 
-`compose.yml` defines one InferZero container with:
+`compose.yml` defines three services:
 
-- pinned InferZero release `2026.12.24.01`;
-- `/dev/dri` device passthrough;
-- API bound only to `127.0.0.1:8090` on the host;
-- a bind mount of the ignored `.inferzero/hf-cache/` directory for models, plus a named volume for InferZero state, keeping model weights and caches out of Git;
-- no privileged mode and no automatic restart policy.
+1. **`inferzero`**:
+   - pinned InferZero release `2026.12.24.01`;
+   - `/dev/dri` device passthrough;
+   - API bound only to `127.0.0.1:8090` on the host;
+   - a bind mount of the ignored `.inferzero/hf-cache/` directory for models, plus a named volume for InferZero state, keeping model weights and caches out of Git;
+   - no privileged mode and no automatic restart policy.
+2. **`inferzero-proxy`** (`nginx:1.27-alpine`, digest-pinned):
+   - internal-only proxy on port `8091` (not published to the host);
+   - restricted to `GET /metrics` only (`404` elsewhere) and sets `Host: 127.0.0.1` with empty forwarding headers so Prometheus scrapes pass InferZero's DNS-rebinding protection;
+   - uses Docker's embedded DNS resolver (`127.0.0.11`) so recreating `inferzero` does not leave nginx stuck on a stale IP.
+3. **`otel-lgtm`** (`grafana/otel-lgtm:0.44.0`, digest-pinned):
+   - development/local-testing observability stack exposing Grafana on `127.0.0.1:3000` and Prometheus on `127.0.0.1:9090`;
+   - anonymous Grafana access is restricted to read-only `Viewer`;
+   - mounts `observability/prometheus.yaml`, `observability/grafana/inferzero-dashboards.yaml`, and `observability/dashboards/inferzero.json` to provision the **InferZero Local LLM** dashboard.
+
+To start only InferZero without observability services, run `docker compose up -d inferzero`.
 
 The default model is the small `4b` catalog model for a future runtime smoke test. Override `INFERZERO_MODEL`, `INFERZERO_DRAFT`, `INFERZERO_SERVER_ARGS`, and `INFERZERO_OPTIONS` deliberately for an experiment. `INFERZERO_DRAFT=off` disables drafting for plain decoding; `mtp` selects the model's MTP block only; `both` allows automatic drafter selection. `INFERZERO_SERVER_ARGS` can add server options such as `--ctx 8192`, `--fast`, or `--mtp-drafts 2`. Do not start multiple 35B MoE models concurrently.
+
+> **Metric note:** InferZero does not export MoE expert counts or expert-cache hit/miss rates via Prometheus `/metrics`. Inspect them live in logs with `docker compose logs -f inferzero | grep experts`.
 
 ## Validation performed
 
@@ -20,4 +33,4 @@ The default model is the small `4b` catalog model for a future runtime smoke tes
 
 ## Safety and troubleshooting
 
-If Level Zero initialization fails, do not enable privileged mode or change host drivers without explicit approval. Record the exact error and stop for review. The official Compose file suggests `ipc: host` before privileged mode, but this configuration intentionally does not enable either.
+If Level Zero initialization fails, do not enable privileged mode or change host drivers blindly. Record the exact error and investigate safely first. The official Compose file suggests `ipc: host` before privileged mode, but this configuration intentionally does not enable either.
