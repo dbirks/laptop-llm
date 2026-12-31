@@ -1265,26 +1265,6 @@
       ],
       "title": "Finished requests (by reason)",
       "type": "timeseries"
-    },
-    {
-      "gridPos": {
-        "h": 4,
-        "w": 24,
-        "x": 0,
-        "y": 44
-      },
-      "id": 21,
-      "options": {
-        "code": {
-          "language": "plaintext",
-          "showLineNumbers": false,
-          "showMiniMap": false
-        },
-        "content": "**Metric availability note:** InferZero does not currently expose MoE expert counts or expert-cache hit/miss rates via Prometheus `/metrics` (verified through release `2026.12.30.01`). Inspect per-request expert stats in container logs:\n\n`docker compose logs -f inferzero | grep experts`\n\n**Prefill speed note:** Calculated from `request_prompt_tokens_sum / request_prefill_time_seconds_sum` (completed requests only, so aborted requests do not skew the ratio; includes cached prompt tokens on prefix-cache hits).",
-        "mode": "markdown"
-      },
-      "title": "Notes",
-      "type": "text"
     }
   ],
   "refresh": "30s",
@@ -1304,6 +1284,6 @@
   "timezone": "browser",
   "title": "InferZero Local LLM",
   "uid": "inferzero-local",
-  "version": 4,
+  "version": 5,
   "weekStart": ""
 }
